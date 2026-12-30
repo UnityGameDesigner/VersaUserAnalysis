@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { analysisKey } from "./analysis-key.mjs";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
@@ -13,7 +14,7 @@ const env = Object.fromEntries(
     return [l.slice(0, i).trim(), v];
   }),
 );
-const supabase = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY, {
+const supabase = createClient(env.VITE_SUPABASE_URL, analysisKey(), {
   auth: { persistSession: false, autoRefreshToken: false },
 });
 

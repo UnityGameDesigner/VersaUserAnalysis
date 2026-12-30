@@ -11,6 +11,7 @@
 // src/lib/evaluateJourney.ts — keep them in sync if those change.
 
 import { createClient } from "@supabase/supabase-js";
+import { analysisKey } from "./analysis-key.mjs";
 import { GoogleGenAI } from "@google/genai";
 
 const PROJECT = process.env.GCP_PROJECT_ID || "versa-443600";
@@ -18,9 +19,9 @@ const LOCATION = process.env.VERTEX_LOCATION || "us-central1";
 const MODEL = process.env.GEMINI_EVAL_MODEL || "gemini-2.5-flash";
 const KEYFILE = process.env.GOOGLE_APPLICATION_CREDENTIALS;
 const SB_URL = process.env.VITE_SUPABASE_URL;
-const SB_KEY = process.env.VITE_SUPABASE_ANON_KEY;
+const SB_KEY = analysisKey();
 
-if (!SB_URL || !SB_KEY) throw new Error("Missing VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY (run with --env-file=.env)");
+if (!SB_URL || !SB_KEY) throw new Error("Missing VITE_SUPABASE_URL (run with --env-file=.env)");
 
 const sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: false } });
 const ai = new GoogleGenAI({

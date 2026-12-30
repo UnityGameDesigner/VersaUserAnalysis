@@ -15,6 +15,7 @@
 // first completed lesson.
 
 import { createClient } from "@supabase/supabase-js";
+import { analysisKey } from "./analysis-key.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
@@ -42,7 +43,7 @@ const env = Object.fromEntries(
     }),
 );
 
-const supabase = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY, {
+const supabase = createClient(env.VITE_SUPABASE_URL, analysisKey(), {
   auth: { persistSession: false, autoRefreshToken: false },
 });
 

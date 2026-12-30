@@ -308,6 +308,11 @@ function translateProxy(): Plugin {
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
+  // Enforce this before Vite can expose a misconfigured key in dev or a bundle.
+  const key = env.VITE_SUPABASE_ANON_KEY
+  if (!/^sb_publishable_[A-Za-z0-9_-]{20,}$/.test(key ?? '')) {
+    throw new Error('VITE_SUPABASE_ANON_KEY must be a Supabase publishable key')
+  }
   return {
     plugins: [
       react(),
